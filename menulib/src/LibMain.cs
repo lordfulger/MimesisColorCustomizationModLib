@@ -5,7 +5,7 @@ using MimesisMenuLib;
 using MimesisUi;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(LibMain), "MimesisMenuLib", "1.1.2", "Lordfulger")]
+[assembly: MelonInfo(typeof(LibMain), "MimesisMenuLib", "1.1.3", "Lordfulger")]
 [assembly: MelonGame("ReLUGames", "MIMESIS")]
 
 namespace MimesisMenuLib

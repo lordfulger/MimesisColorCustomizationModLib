@@ -1,7 +1,7 @@
 {
   "name": "Mimesis_Color_Customization_Lib",
-  "version_number": "1.1.2",
-  "website_url": "",
-  "description": "Adds a Mods button to the Esc menu and the Settings screen. Open any mod's menu or change its settings in game. Other mods can add their own.",
+  "version_number": "1.1.3",
+  "website_url": "https://github.com/lordfulger/MimesisColorCustomizationModLib",
+  "description": "Adds a Mods button to the Esc menu and the Settings screen. Open any mod's menu or change its settings in game. Other mods can add their own. Bugs and comments: https://github.com/lordfulger/MimesisColorCustomizationModLib/issues",
   "dependencies": ["LavaGang-MelonLoader-0.7.3"]
 }
