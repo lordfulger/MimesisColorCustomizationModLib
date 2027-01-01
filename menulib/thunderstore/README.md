@@ -1,0 +1,64 @@
+# Mimesis Color Customization Lib
+Adds a **Mods** button to the Esc menu of MIMESIS, and a **Mods** tab to its Settings screen, which you can also open from the main menu. It lists every loaded mod. Click one to open its menu or change its settings.
+
+- Works with every MelonLoader mod: its preferences show up as switches, sliders, choices and text boxes. No support from the mod needed.
+- Mods that support this library open their own menu from the list.
+- For other mods it looks for the key that opens their menu, and offers a button that presses it.
+- Only you need it. It changes nothing for other players.
+
+Changes are saved when you close the list. Some mods only use them after a restart or in the next lobby.
+
+## Install
+Needs MelonLoader 0.7.3. Import the zip in your mod manager, or copy `Mods/MimesisMenuLib.dll` into the `Mods` folder.
+
+This mod used to be called MimesisMenuLib. Remove that one first, or both will load. Its file and its name for other mods are still `MimesisMenuLib`.
+
+## For mod makers
+Your `MelonPreferences` are shown without any work. To add your own menu or settings, reference `MimesisMenuLib.dll` and call `ModMenu` from `OnLateInitializeMelon`:
+
+```csharp
+using MelonLoader;
+using MimesisMenuLib;
+
+[assembly: MelonInfo(typeof(ExampleMod), "Example", "1.0.0", "You")]
+[assembly: MelonGame("ReLUGames", "MIMESIS")]
+
+public class ExampleMod : MelonMod
+{
+    private bool _enabled = true;
+    private float _speed = 5f;
+    private string _mode = "Easy";
+    private bool _menuOpen;
+
+    public override void OnLateInitializeMelon()
+    {
+        // Clicking your mod opens your menu. With direct: false it shows the settings below, with a button for your menu.
+        ModMenu.SetMenu(this, () => _menuOpen = true, direct: false);
+
+        ModMenu.AddHeading(this, "General");
+        ModMenu.AddSwitch(this, "Enabled", () => _enabled, v => _enabled = v, "Turns the mod on or off.");
+        ModMenu.AddNumber(this, "Speed", 0f, 10f, () => _speed, v => _speed = v);
+        ModMenu.AddChoice(this, "Mode", new[] { "Easy", "Hard" }, () => _mode, v => _mode = v);
+        ModMenu.AddButton(this, "Speed", "Reset it", () => _speed = 5f);
+    }
+}
+```
+
+| Call | What it does |
+|---|---|
+| `SetMenu(mod, open, direct = true)` | Opens your menu. The game's own menus close first. Can be called from the main menu too, where there is no player yet. |
+| `AddSwitch`, `AddNumber`, `AddChoice`, `AddText`, `AddButton`, `AddHeading` | Add rows to your settings page, in the order you call them. |
+| `ShowPreferences(mod, false)` | Hides your `MelonPreferences` from the page, if you show them your own way. |
+
+You save values from these rows yourself. Preferences are saved for you. `AddNumber` keeps values within its limits.
+
+**Without needing the library:** a mod that references a missing library breaks as soon as it calls it. To make it optional, call it by name instead:
+
+```csharp
+MelonBase lib = FindMelon("MimesisMenuLib", "Lordfulger");
+if (lib != null)
+    lib.MelonAssembly.Assembly.GetType("MimesisMenuLib.ModMenu").GetMethod("SetMenu")
+        .Invoke(null, new object[] { this, (System.Action)OpenMyMenu, true });
+```
+
+Built for game version 0.4.3.
