@@ -8,6 +8,9 @@ Adds a **Mods** button to the Esc menu of MIMESIS, and a **Mods** tab to its Set
 
 Changes are saved when you close the list. Some mods only use them after a restart or in the next lobby.
 
+## Bugs and comments
+Report bugs, ask questions or suggest something on [GitHub](https://github.com/lordfulger/MimesisColorCustomizationModLib/issues). For a bug, please attach `MelonLoader/Latest.log` from your game or profile folder, and say what you did.
+
 ## Install
 Needs MelonLoader 0.7.3. Import the zip in your mod manager, or copy `Mods/MimesisMenuLib.dll` into the `Mods` folder.
 
