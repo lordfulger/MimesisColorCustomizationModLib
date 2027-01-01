@@ -1,0 +1,41 @@
+name: Release
+
+# Publishes a release when main gets a version that has none yet.
+# The zip comes from dist/: it cannot be built here, because that needs the game's own files.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the version and its zip
+        id: prepare
+        run: python3 .github/scripts/prepare_release.py "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test
+        run: dotnet run -c Release --project tests
+      - name: Publish the release if it is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.prepare.outputs.version }}
+          PACKAGE: ${{ steps.prepare.outputs.package }}
+        run: |
+          known=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -qxF "v$VERSION" <<< "$known"; then
+            echo "v$VERSION is already released."
+          else
+            gh release create "v$VERSION" "$PACKAGE" --target "$GITHUB_SHA" \
+              --title "Mimesis Color Customization Lib $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
