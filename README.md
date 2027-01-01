@@ -67,7 +67,7 @@ if (lib != null)
 Built for game version 0.4.3.
 
 ## Download
-The mod is in [`dist/`](dist). Version 1.1.3 has not been confirmed in the game yet: if the Mods tab is missing from Settings, the lines from `MimesisMenuLib` in `MelonLoader/Latest.log` say why.
+Get the newest zip from [Releases](https://github.com/lordfulger/MimesisColorCustomizationModLib/releases/latest). Version 1.1.3 has not been confirmed in the game yet: if the Mods tab is missing from Settings, the lines from `MimesisMenuLib` in `MelonLoader/Latest.log` say why.
 
 ## Building
 You need the .NET 8 SDK, the game, and MelonLoader 0.7.3. No game files are in this repository.
@@ -85,6 +85,8 @@ dotnet run -c Release --project tests
 Add `-- <MimesisMenuLib.dll> <Managed> <MelonLoader/net35>` to also check the library against the game's files.
 
 **Package:** zip everything in `menulib/thunderstore/` at the root and the DLL as `Mods/MimesisMenuLib.dll`, named `Lordfulger-Mimesis_Color_Customization_Lib-<version>.zip`.
+
+**Release:** change the version in all three places below, describe it in `CHANGELOG.md`, put the new zip in `dist/`, and push to `main`. GitHub checks that they agree and publishes the release. A version that is already released is left alone.
 
 **Keep in mind**
 - The version is in `MimesisMenuLib.csproj`, `LibMain.cs` and `manifest.json`. `AssemblyVersion` stays 1.0.0.0 for all 1.x.
